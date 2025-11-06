@@ -41,7 +41,8 @@ void print_max(int matrix[][100], int N, int M){
     }
 }
 
-int main() {    
+
+int main(){
     int N, M;
     cin>>N>>M;
     int matrix[100][100]; // assuming max size is 100x100
@@ -49,4 +50,33 @@ int main() {
     displayMatrix(matrix, N, M);
     cout<<"Sum is: "<<array_sum(matrix, N, M);
     print_max(matrix, N, M);
+    
+    int n;
+    cin>>n;
+    vector<int> numbers;
+    numbers.reserve(n);
+    for (int i = 0; i < n; i++){
+        int a;
+        cin>>a;
+        numbers.push_back(a);
+    }
+    int target, count = 0;
+    cout<<"Enter Target Value: ";
+    cin>>target;
+    int sum = 0;
+    int max = numbers[0];
+    cout<<"Vector elements: ";
+    for (int x: numbers){
+        cout<<x<<" ";
+        sum += x;
+        if (max < x)
+            max = x;
+        if (x == target)
+            count++;
+    }
+    cout<<"\nSum: "<<sum;   
+    cout<<"\nMax: "<<max;
+    cout<<"\nTarget occurance: "<<count;
+
+    return 0;
 }
